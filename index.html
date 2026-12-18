@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="mg">
-<head>
+<head><link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f172a" />
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hiarak'tafA</title>
@@ -119,6 +121,7 @@
   </div>
 
   <script type="module">
+
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
       getAuth,
@@ -285,6 +288,12 @@
         if (unsubscribeFeed) unsubscribeFeed();
       }
     });
-  </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
