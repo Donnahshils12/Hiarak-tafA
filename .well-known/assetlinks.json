@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.donnahshils12.twa",
+        "sha256_cert_fingerprints": ["D2:98:47:06:18:75:0A:8F:EA:55:53:AE:9D:6F:9E:E6:81:FF:04:DB:47:37:A7:67:6E:84:07:15:C3:28:AF:18"]
+      }
+    }]
