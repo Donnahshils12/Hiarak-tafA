@@ -14,6 +14,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --danger: #f87171;
+      --ok: #22c55e;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -21,6 +22,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      padding-bottom: 84px;
     }
     header {
       background: #020617;
@@ -77,9 +79,53 @@
       margin-top: 0;
       font-size: 0.85rem;
     }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tabs button { margin-top: 0; background: #334155; color: var(--text); }
-    .tabs button.active { background: var(--accent); color: #020617; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .menu-grid button {
+      margin-top: 0;
+      padding: 10px 6px;
+      font-size: 0.85rem;
+      background: #334155;
+      color: var(--text);
+    }
+    .menu-grid button.active {
+      background: var(--accent);
+      color: #020617;
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    .bottom-nav button {
+      margin-top: 0;
+      padding: 8px 4px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .bottom-nav button.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
     .post {
       background: #0f172a;
       border: 1px solid #334155;
@@ -88,11 +134,13 @@
       margin-top: 10px;
     }
     .post-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; color: var(--accent); }
-    .post-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .post-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .post-actions button { width: auto; padding: 6px 12px; margin-top: 0; font-size: 0.85rem; }
     .btn-like { background: #334155; color: var(--text); }
     .btn-like.liked { background: #0284c7; color: #fff; }
+    .btn-done { background: rgba(34, 197, 94, 0.18); color: var(--ok); border: 1px solid var(--ok); }
     .btn-del { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+    .task-done-text { text-decoration: line-through; color: var(--muted); }
     .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
     .status { font-size: 0.9rem; color: var(--danger); margin-top: 8px; min-height: 20px; }
     .hidden { display: none; }
@@ -123,14 +171,16 @@
       <div id="memberCount" class="meta">Mpikambana: ...</div>
       <div id="contactPhone" class="meta">Fifandraisana / Tél: <a href="tel:0333384045" style="color:var(--accent); text-decoration:none;">0333384045</a></div>
 
-      <div class="tabs">
-        <button id="tabForum" class="active">Forum / Tafa</button>
+      <nav class="menu-grid" aria-label="Menu lehibe">
+        <button id="tabTafa" class="active">Tafa</button>
         <button id="tabJournal">Journal-ko</button>
-      </div>
+        <button id="tabMenu">Menio</button>
+        <button id="tabAsa">Asa</button>
+      </nav>
 
       <div class="card">
-        <input id="postTitleInput" type="text" placeholder="Lohateny (safidy / tsy voatery)..." />
-        <textarea id="postInput" rows="3" placeholder="Soraty eto ny publication na ny diary-nao..."></textarea>
+        <input id="postTitleInput" type="text" placeholder="Lohateny (safidy)..." />
+        <textarea id="postInput" rows="3" placeholder="Soraty eto ny tafa na publication..."></textarea>
         <button id="publishBtn">Alefa / Avoaka</button>
         <div id="appStatus" class="status"></div>
       </div>
@@ -138,6 +188,13 @@
       <div id="feedList"></div>
     </section>
   </div>
+
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Navigation ambany">
+    <button id="navTafa" class="active"><span>💬</span><span>Tafa</span></button>
+    <button id="navJournal"><span>📓</span><span>Journal-ko</span></button>
+    <button id="navMenu"><span>📋</span><span>Menio</span></button>
+    <button id="navAsa"><span>✅</span><span>Asa</span></button>
+  </nav>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -182,6 +239,7 @@
 
     const authSection = document.getElementById("authSection");
     const appSection = document.getElementById("appSection");
+    const bottomNav = document.getElementById("bottomNav");
     const userInfo = document.getElementById("userInfo");
     const memberCount = document.getElementById("memberCount");
     const contactPhone = document.getElementById("contactPhone");
@@ -189,23 +247,78 @@
     const appStatus = document.getElementById("appStatus");
     const feedList = document.getElementById("feedList");
     const logoutBtn = document.getElementById("logoutBtn");
-    const tabForum = document.getElementById("tabForum");
-    const tabJournal = document.getElementById("tabJournal");
+
+    const postTitleInput = document.getElementById("postTitleInput");
+    const postInput = document.getElementById("postInput");
+    const publishBtn = document.getElementById("publishBtn");
+
+    const topTabs = {
+      tafa: document.getElementById("tabTafa"),
+      journal: document.getElementById("tabJournal"),
+      menu: document.getElementById("tabMenu"),
+      asa: document.getElementById("tabAsa")
+    };
+
+    const bottomTabs = {
+      tafa: document.getElementById("navTafa"),
+      journal: document.getElementById("navJournal"),
+      menu: document.getElementById("navMenu"),
+      asa: document.getElementById("navAsa")
+    };
+
+    const TAB_CONFIG = {
+      tafa: {
+        col: "forum_posts",
+        privateByUid: false,
+        titlePlaceholder: "Lohateny (safidy)...",
+        bodyPlaceholder: "Soraty eto ny tafa na publication...",
+        btnText: "Alefa / Avoaka"
+      },
+      journal: {
+        col: "journals",
+        privateByUid: true,
+        titlePlaceholder: "Lohatenin'ny journal...",
+        bodyPlaceholder: "Soraty eto ny journal-nao...",
+        btnText: "Tehirizo ao amin'ny Journal"
+      },
+      menu: {
+        col: "menu_items",
+        privateByUid: false,
+        titlePlaceholder: "Anaran'ny menio / tolotra...",
+        bodyPlaceholder: "Fanazavana na vidiny (ohatra: 5 000 Ar)...",
+        btnText: "Ampio ao amin'ny Menio"
+      },
+      asa: {
+        col: "tasks",
+        privateByUid: true,
+        titlePlaceholder: "Anaran'ny asa (task)...",
+        bodyPlaceholder: "Antsipirian'ny asa hatao...",
+        btnText: "Ampio ny Asa"
+      }
+    };
 
     let currentUser = null;
-    let currentTab = "forum";
+    let currentTab = "tafa";
     let unsubscribeFeed = null;
     let unsubscribeMembers = null;
 
     function setTab(tab) {
       currentTab = tab;
-      tabForum.classList.toggle("active", tab === "forum");
-      tabJournal.classList.toggle("active", tab === "journal");
+      Object.entries(topTabs).forEach(([key, btn]) => {
+        btn.classList.toggle("active", key === tab);
+      });
+      Object.entries(bottomTabs).forEach(([key, btn]) => {
+        btn.classList.toggle("active", key === tab);
+      });
+      const cfg = TAB_CONFIG[tab];
+      postTitleInput.placeholder = cfg.titlePlaceholder;
+      postInput.placeholder = cfg.bodyPlaceholder;
+      publishBtn.textContent = cfg.btnText;
       subscribeFeed();
     }
 
-    tabForum.addEventListener("click", () => setTab("forum"));
-    tabJournal.addEventListener("click", () => setTab("journal"));
+    Object.entries(topTabs).forEach(([key, btn]) => btn.addEventListener("click", () => setTab(key)));
+    Object.entries(bottomTabs).forEach(([key, btn]) => btn.addEventListener("click", () => setTab(key)));
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
       authStatus.textContent = "Miandry...";
@@ -243,17 +356,15 @@
 
     logoutBtn.addEventListener("click", () => signOut(auth));
 
-    document.getElementById("publishBtn").addEventListener("click", async () => {
+    publishBtn.addEventListener("click", async () => {
       appStatus.textContent = "";
-      const titleInput = document.getElementById("postTitleInput");
-      const input = document.getElementById("postInput");
-      const title = titleInput.value.trim();
-      const text = input.value.trim();
-      if (!text || !currentUser) return;
+      const title = postTitleInput.value.trim();
+      const text = postInput.value.trim();
+      if ((!title && !text) || !currentUser) return;
 
+      const cfg = TAB_CONFIG[currentTab];
       try {
-        const colName = currentTab === "forum" ? "forum_posts" : "journals";
-        await addDoc(collection(db, colName), {
+        const payload = {
           title,
           text,
           uid: currentUser.uid,
@@ -261,9 +372,13 @@
           contactPhone: ADMIN_PHONE,
           likes: [],
           createdAt: serverTimestamp()
-        });
-        titleInput.value = "";
-        input.value = "";
+        };
+        if (currentTab === "asa") {
+          payload.done = false;
+        }
+        await addDoc(collection(db, cfg.col), payload);
+        postTitleInput.value = "";
+        postInput.value = "";
       } catch (e) {
         appStatus.textContent = "Tsy voatahiry: " + e.message;
       }
@@ -295,10 +410,10 @@
       appStatus.textContent = "";
       if (!currentUser) return;
 
-      const colName = currentTab === "forum" ? "forum_posts" : "journals";
-      const q = currentTab === "forum"
-        ? query(collection(db, colName))
-        : query(collection(db, colName), where("uid", "==", currentUser.uid));
+      const cfg = TAB_CONFIG[currentTab];
+      const q = cfg.privateByUid
+        ? query(collection(db, cfg.col), where("uid", "==", currentUser.uid))
+        : query(collection(db, cfg.col));
 
       unsubscribeFeed = onSnapshot(q, (snap) => {
         const items = [];
@@ -318,10 +433,17 @@
           const likes = Array.isArray(data.likes) ? data.likes : [];
           const hasLiked = likes.includes(currentUser.uid);
           const isOwner = data.uid === currentUser.uid;
+          const isDone = Boolean(data.done);
 
-          const titleHtml = data.title ? `<div class="post-title">${escapeHtml(data.title)}</div>` : "";
-          const likeBtnHtml = currentTab === "forum"
-            ? `<button class="btn-like ${hasLiked ? "liked" : ""}" data-id="${data.id}" data-liked="${hasLiked}">👍 Tiako (${likes.length})</button>`
+          const titleClass = (currentTab === "asa" && isDone) ? "post-title task-done-text" : "post-title";
+          const bodyClass = (currentTab === "asa" && isDone) ? "task-done-text" : "";
+
+          const titleHtml = data.title ? `<div class="${titleClass}">${escapeHtml(data.title)}</div>` : "";
+          const likeBtnHtml = (currentTab === "tafa" || currentTab === "menu")
+            ? `<button class="btn-like ${hasLiked ? "liked" : ""}" data-id="${data.id}">👍 Tiako (${likes.length})</button>`
+            : "";
+          const doneBtnHtml = (currentTab === "asa" && isOwner)
+            ? `<button class="btn-done" data-id="${data.id}">${isDone ? "↩️ Avereno" : "✅ Vita"}</button>`
             : "";
           const delBtnHtml = isOwner
             ? `<button class="btn-del" data-id="${data.id}">🗑️ Fafao</button>`
@@ -330,14 +452,14 @@
           div.innerHTML = `
             <div class="meta">${escapeHtml(data.authorEmail || "Mpikambana")} • ${dateStr}</div>
             ${titleHtml}
-            <div style="white-space:pre-wrap;">${escapeHtml(data.text || "")}</div>
-            <div class="post-actions">${likeBtnHtml}${delBtnHtml}</div>
+            <div class="${bodyClass}" style="white-space:pre-wrap;">${escapeHtml(data.text || "")}</div>
+            <div class="post-actions">${likeBtnHtml}${doneBtnHtml}${delBtnHtml}</div>
           `;
 
           const likeBtn = div.querySelector(".btn-like");
           if (likeBtn) {
             likeBtn.addEventListener("click", async () => {
-              const ref = doc(db, colName, data.id);
+              const ref = doc(db, cfg.col, data.id);
               try {
                 await updateDoc(ref, {
                   likes: hasLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
@@ -348,12 +470,23 @@
             });
           }
 
+          const doneBtn = div.querySelector(".btn-done");
+          if (doneBtn) {
+            doneBtn.addEventListener("click", async () => {
+              try {
+                await updateDoc(doc(db, cfg.col, data.id), { done: !isDone });
+              } catch (e) {
+                appStatus.textContent = "Tsy afaka nanova ny sata: " + e.message;
+              }
+            });
+          }
+
           const delBtn = div.querySelector(".btn-del");
           if (delBtn) {
             delBtn.addEventListener("click", async () => {
-              if (!confirm("Hofafana tokoa ve ity publication ity?")) return;
+              if (!confirm("Hofafana tokoa ve ity?")) return;
               try {
-                await deleteDoc(doc(db, colName, data.id));
+                await deleteDoc(doc(db, cfg.col, data.id));
               } catch (e) {
                 appStatus.textContent = "Tsy afaka namafa: " + e.message;
               }
@@ -378,6 +511,7 @@
       if (user) {
         authSection.classList.add("hidden");
         appSection.classList.remove("hidden");
+        bottomNav.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
         userInfo.textContent = "Tafiditra amin'ny: " + user.email;
         contactPhone.innerHTML = `Fifandraisana / Tél: <a href="tel:${ADMIN_PHONE}" style="color:var(--accent); text-decoration:none;">${ADMIN_PHONE}</a>`;
@@ -397,6 +531,7 @@
       } else {
         authSection.classList.remove("hidden");
         appSection.classList.add("hidden");
+        bottomNav.classList.add("hidden");
         logoutBtn.classList.add("hidden");
         memberCount.textContent = "Mpikambana: ...";
         if (unsubscribeFeed) unsubscribeFeed();
