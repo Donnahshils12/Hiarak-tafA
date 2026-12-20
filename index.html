@@ -8,229 +8,76 @@
   <title>Hiarak'tafA</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --bar-bg: #020617;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --danger: #f87171;
-      --ok: #22c55e;
-      --like: #fb7185;
+      --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --bar-bg: #020617;
+      --border: #334155; --text: #f8fafc; --muted: #94a3b8;
+      --danger: #f87171; --ok: #22c55e; --like: #fb7185;
     }
-    body.theme-tafa {
-      --bg: #0b192c; --card: #13294b; --accent: #38bdf8; --bar-bg: #061224;
-      --border: #1d4ed8; --text: #f0f9ff; --muted: #93c5fd;
-    }
-    body.theme-journal {
-      --bg: #091d14; --card: #113224; --accent: #22c55e; --bar-bg: #05140d;
-      --border: #15803d; --text: #f0fdf4; --muted: #86efac;
-    }
-    body.theme-menu {
-      --bg: #1c1208; --card: #2d1b0c; --accent: #fb923c; --bar-bg: #2a1405;
-      --border: #9a3412; --text: #fff7ed; --muted: #fdba74;
-    }
-    body.theme-asa {
-      --bg: #160c26; --card: #261442; --accent: #c084fc; --bar-bg: #10071f;
-      --border: #7e22ce; --text: #faf5ff; --muted: #d8b4fe;
-    }
+    body.theme-tafa { --bg: #0b192c; --card: #13294b; --accent: #38bdf8; --bar-bg: #061224; --border: #1d4ed8; --text: #f0f9ff; --muted: #93c5fd; }
+    body.theme-journal { --bg: #091d14; --card: #113224; --accent: #22c55e; --bar-bg: #05140d; --border: #15803d; --text: #f0fdf4; --muted: #86efac; }
+    body.theme-menu { --bg: #1c1208; --card: #2d1b0c; --accent: #fb923c; --bar-bg: #2a1405; --border: #9a3412; --text: #fff7ed; --muted: #fdba74; }
+    body.theme-asa { --bg: #160c26; --card: #261442; --accent: #c084fc; --bar-bg: #10071f; --border: #7e22ce; --text: #faf5ff; --muted: #d8b4fe; }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      min-height: 100vh; padding-bottom: 92px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    header {
-      background: var(--bar-bg); padding: 14px 18px;
-      display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border);
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 92px; transition: background 0.2s ease, color 0.2s ease; }
+    header { background: var(--bar-bg); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border); }
     header h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+    .hdr-right { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .hdr-btn { width: auto; margin-top: 0; padding: 6px 10px; font-size: 0.8rem; }
     .container { max-width: 680px; margin: 0 auto; padding: 16px; }
-    .card {
-      background: var(--card); border-radius: 12px; padding: 16px;
-      margin-bottom: 14px; border: 1px solid var(--border);
-    }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
     .card h2 { margin: 0 0 6px; font-size: 1.1rem; }
     .muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
-    input, textarea, select, button {
-      width: 100%; padding: 11px 12px; margin-top: 8px;
-      border-radius: 8px; border: 1px solid var(--border); font-size: 1rem;
-    }
-    input, textarea, select {
-      background: rgba(2, 6, 23, 0.55); color: var(--text); resize: vertical;
-    }
-    button {
-      background: var(--accent); color: #020617; font-weight: 700;
-      border: none; cursor: pointer;
-    }
-    button.secondary {
-      background: rgba(255, 255, 255, 0.12); color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .menu-chart-wrap {
-      margin-top: 12px; border-radius: 12px; overflow: hidden;
-      border: 1px solid var(--border); background: #ffffff;
-    }
-    .menu-chart-img {
-      width: 100%; max-height: 280px; object-fit: contain;
-      display: block; cursor: pointer;
-    }
-    .badge {
-      display: inline-block; padding: 3px 8px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 700;
-      background: rgba(56, 189, 248, 0.18); color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .badge.pub {
-      background: rgba(251, 146, 60, 0.2); color: #fb923c;
-      border-color: rgba(251, 146, 60, 0.45);
-    }
-    .post-card {
-      background: rgba(2, 6, 23, 0.35); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; margin-top: 12px;
-    }
-    .post-head {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 8px;
-    }
-    .post-img {
-      width: 100%; max-height: 340px; object-fit: cover;
-      border-radius: 10px; margin-top: 8px; border: 1px solid var(--border);
-      display: block; cursor: pointer;
-    }
-    .preview-img {
-      width: 100%; max-height: 200px; object-fit: cover;
-      border-radius: 8px; margin-top: 8px; border: 1px solid var(--border);
-    }
-    .reactions-row {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
-    }
-    .reaction-btn {
-      width: auto; margin-top: 0; padding: 5px 10px; font-size: 0.84rem;
-      border-radius: 999px; background: rgba(255, 255, 255, 0.08);
-      color: var(--text); border: 1px solid var(--border); font-weight: 600;
-    }
-    .reaction-btn.active {
-      background: rgba(56, 189, 248, 0.24); color: var(--accent);
-      border-color: var(--accent);
-    }
+    input, textarea, select, button { width: 100%; padding: 11px 12px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--border); font-size: 1rem; }
+    input, textarea, select { background: rgba(2, 6, 23, 0.55); color: var(--text); resize: vertical; }
+    button { background: var(--accent); color: #020617; font-weight: 700; border: none; cursor: pointer; }
+    button.secondary { background: rgba(255, 255, 255, 0.12); color: var(--text); border: 1px solid var(--border); }
+    .auth-wrap { max-width: 420px; margin: 28px auto; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .auth-tabs button { margin-top: 0; }
+    .auth-err { color: var(--danger); font-size: 0.88rem; margin-top: 8px; min-height: 20px; }
+
+    .menu-chart-wrap { margin-top: 12px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #ffffff; }
+    .menu-chart-img { width: 100%; max-height: 280px; object-fit: contain; display: block; cursor: pointer; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: rgba(56, 189, 248, 0.18); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge.pub { background: rgba(251, 146, 60, 0.2); color: #fb923c; border-color: rgba(251, 146, 60, 0.45); }
+    .post-card { background: rgba(2, 6, 23, 0.35); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .post-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .post-img { width: 100%; max-height: 340px; object-fit: cover; border-radius: 10px; margin-top: 8px; border: 1px solid var(--border); display: block; cursor: pointer; }
+    .preview-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border); }
+    .reactions-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .reaction-btn { width: auto; margin-top: 0; padding: 5px 10px; font-size: 0.84rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    .reaction-btn.active { background: rgba(56, 189, 248, 0.24); color: var(--accent); border-color: var(--accent); }
     .post-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .post-actions button {
-      margin-top: 0; padding: 8px 10px; font-size: 0.88rem; width: auto; flex: 1;
-    }
-    .like-btn {
-      background: rgba(251, 113, 133, 0.16); color: var(--like);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-    }
+    .post-actions button { margin-top: 0; padding: 8px 10px; font-size: 0.88rem; width: auto; flex: 1; }
+    .like-btn { background: rgba(251, 113, 133, 0.16); color: var(--like); border: 1px solid rgba(251, 113, 133, 0.45); }
     .like-btn.liked { background: var(--like); color: #020617; border-color: var(--like); }
-    .comment-toggle-btn {
-      background: rgba(56, 189, 248, 0.16); color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-    }
-    .del-btn {
-      background: rgba(248, 113, 113, 0.16); color: var(--danger);
-      border: 1px solid rgba(248, 113, 113, 0.45); flex: 0 0 auto !important;
-    }
-    .comments-box {
-      margin-top: 10px; padding-top: 10px;
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
-    }
-    .comment-form {
-      display: flex; gap: 6px; align-items: center; margin-top: 6px;
-    }
-    .comment-form input {
-      margin-top: 0; padding: 8px 10px; font-size: 0.9rem; flex: 1;
-    }
-    .comment-form button {
-      margin-top: 0; padding: 8px 12px; font-size: 0.85rem; width: auto;
-    }
-    .comment-item {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
-      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(148, 163, 184, 0.2);
-      font-size: 0.88rem;
-    }
-    .comment-meta {
-      color: var(--muted); font-size: 0.74rem; margin-top: 2px;
-    }
-    .comment-del {
-      width: auto; margin-top: 0; padding: 4px 8px; font-size: 0.75rem;
-      background: rgba(248, 113, 113, 0.16); color: var(--danger);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-    }
-    .done-btn {
-      background: rgba(34, 197, 94, 0.18); color: var(--ok);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-    }
+    .comment-toggle-btn { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .del-btn { background: rgba(248, 113, 113, 0.16); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.45); flex: 0 0 auto !important; }
+    .comments-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.25); }
+    .comment-form { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .comment-form input { margin-top: 0; padding: 8px 10px; font-size: 0.9rem; flex: 1; }
+    .comment-form button { margin-top: 0; padding: 8px 12px; font-size: 0.85rem; width: auto; }
+    .comment-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.88rem; }
+    .comment-meta { color: var(--muted); font-size: 0.74rem; margin-top: 2px; }
+    .comment-del { width: auto; margin-top: 0; padding: 4px 8px; font-size: 0.75rem; background: rgba(248, 113, 113, 0.16); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.4); }
+    .done-btn { background: rgba(34, 197, 94, 0.18); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.45); }
     .done-text { text-decoration: line-through; opacity: 0.65; }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px;
-    }
-    .stat-box {
-      background: rgba(2, 6, 23, 0.4); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; text-align: center;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-box { background: rgba(2, 6, 23, 0.4); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
     .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .menu-grid button { margin-top: 0; }
     .hidden { display: none !important; }
 
-    /* Splash / Tongasoa */
-    #welcome-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: radial-gradient(circle at top, #13294b 0%, #020617 75%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      transition: opacity 0.35s ease;
-    }
-    #welcome-screen.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .welcome-box {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
-      max-width: 360px;
-      width: 100%;
-    }
-    .welcome-title {
-      margin: 0;
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .welcome-sub {
-      margin: 8px 0 18px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .welcome-btn {
-      width: auto;
-      padding: 10px 22px;
-      margin-top: 0;
-    }
+    #welcome-screen { position: fixed; inset: 0; z-index: 999; background: radial-gradient(circle at top, #13294b 0%, #020617 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    #welcome-screen.gone { display: none !important; }
+    .welcome-box { background: rgba(30, 41, 59, 0.94); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; max-width: 360px; width: 100%; }
+    .welcome-title { margin: 0; font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .welcome-sub { margin: 8px 0 18px; color: var(--muted); font-size: 0.95rem; }
+    .welcome-btn { width: auto; padding: 10px 22px; margin-top: 0; }
 
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: var(--bar-bg); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); z-index: 30;
-    }
-    .bottom-nav button {
-      margin-top: 0; padding: 8px 4px; border-radius: 8px; background: transparent;
-      color: var(--muted); font-size: 0.78rem; font-weight: 600; border: 1px solid transparent;
-    }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bar-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); z-index: 30; }
+    .bottom-nav button { margin-top: 0; padding: 8px 4px; border-radius: 8px; background: transparent; color: var(--muted); font-size: 0.78rem; font-weight: 600; border: 1px solid transparent; }
     .bottom-nav button[data-tab="tafa"].active { background: rgba(56,189,248,0.2); color: #38bdf8; border-color: rgba(56,189,248,0.45); }
     .bottom-nav button[data-tab="journal"].active { background: rgba(34,197,94,0.2); color: #22c55e; border-color: rgba(34,197,94,0.45); }
     .bottom-nav button[data-tab="menu"].active { background: rgba(251,146,60,0.2); color: #fb923c; border-color: rgba(251,146,60,0.45); }
@@ -238,27 +85,50 @@
   </style>
 </head>
 <body class="theme-tafa">
-  
   <div id="welcome-screen" role="dialog" aria-label="Tongasoa">
     <div class="welcome-box">
       <h2 class="welcome-title">Tongasoa</h2>
       <p class="welcome-sub">Hiarak'tafA — Tafa, Journal, Menio &amp; Asa</p>
-      <button type="button" class="welcome-btn" onclick="enterApp()">Hiditra</button>
+      <button type="button" class="welcome-btn" id="welcome-enter-btn">Hiditra</button>
     </div>
   </div>
 
   <header>
     <h1>Hiarak'tafA</h1>
-    <span id="tab-label">Tafa</span>
+    <div class="hdr-right">
+      <span id="tab-label">Login</span>
+      <button type="button" class="secondary hdr-btn hidden" id="logout-btn" onclick="logoutUser()">Hivoaka</button>
+    </div>
   </header>
 
-  <main class="container">
+  
+  <section id="auth-screen" class="container auth-wrap">
+    <div class="card">
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" onclick="switchAuthMode('login')">Login</button>
+        <button type="button" class="secondary" id="tab-signup" onclick="switchAuthMode('signup')">Sign up</button>
+      </div>
+
+      <h2 id="auth-heading">Miditra (Login)</h2>
+      <p class="muted" id="auth-sub">Ampidiro ny kaontinao mba hahitana ny Tafa sy Asa iraisana.</p>
+
+      <input id="auth-name" type="text" class="hidden" placeholder="Anarana feno (ho an'ny Sign up)" />
+      <input id="auth-email" type="email" placeholder="Email (ohatra: membre@example.com)" />
+      <input id="auth-pass" type="password" placeholder="Tenimiafina (farafahakeliny 6 litera)" />
+
+      <button type="button" id="auth-submit-btn" onclick="submitAuth()">Hiditra</button>
+      <button type="button" class="secondary" onclick="enterLocalMemberMode()">Hiditra haingana (Local / Tsy misy Firebase)</button>
+      <div class="auth-err" id="auth-err"></div>
+    </div>
+  </section>
+
+  
+  <main class="container hidden" id="app-main">
     <section id="view-tafa" class="tab-view" style="display:block;">
       <div class="card">
-        <h2>Post &amp; Pub sary</h2>
-        <p class="muted">Soraty ny post-nao, safidio raha Post tsotra na Pub, ary asio sary raha tianao.</p>
+        <h2>Post &amp; Pub sary (Iraisana)</h2>
+        <p class="muted">Hitan'ny mpikambana rehetra ny post, reactions, ary commentaire.</p>
 
-        <input id="post-author" type="text" placeholder="Anaranao (ohatra: Donnah)" />
         <select id="post-type">
           <option value="post">Post</option>
           <option value="pub">Pub (Doka / Varotra)</option>
@@ -276,7 +146,7 @@
 
     <section id="view-journal" class="tab-view hidden" style="display:none;">
       <div class="card">
-        <h2>Journal</h2>
+        <h2>Journal (Manokana)</h2>
         <p class="muted">Fanamarihana sy tantara isan'andro.</p>
         <input id="journal-title" type="text" placeholder="Lohateny (tsy voatery)" />
         <textarea id="journal-text" rows="4" placeholder="Soraty eto ny fanamarihanao..."></textarea>
@@ -288,7 +158,7 @@
     <section id="view-menu" class="tab-view hidden" style="display:none;">
       <div class="card">
         <h2>Menio</h2>
-        <p class="muted">Fidirana haingana, tabilao fandrosoana, ary topimaso ny angon-drakitra.</p>
+        <p class="muted" id="member-info">Mpikambana: -</p>
 
         <div class="menu-chart-wrap">
           <img
@@ -313,16 +183,16 @@
 
         <div class="stats-grid" id="stats-box"></div>
 
-        <button type="button" class="del-btn" style="width:100%;margin-top:14px;" onclick="clearAllData()">
-          Fafao ny angon-drakitra rehetra
+        <button type="button" class="del-btn" style="width:100%;margin-top:14px;" onclick="clearLocalData()">
+          Fafao ny angon-drakitra eo an-toerana
         </button>
       </div>
     </section>
 
     <section id="view-asa" class="tab-view hidden" style="display:none;">
       <div class="card">
-        <h2>Asa — Post vaovao</h2>
-        <p class="muted">Ampidiro ny asa, tolotra, na post momba ny asa.</p>
+        <h2>Asa — Post vaovao (Iraisana)</h2>
+        <p class="muted">Hitan'ny mpikambana rehetra ny asa sy tolotra.</p>
         <input id="asa-title" type="text" placeholder="Lohatenin'ny asa..." />
         <textarea id="asa-desc" rows="2" placeholder="Fanazavana fohy (toerana, karama, daty...)"></textarea>
         <input id="asa-file" type="file" accept="image/*" onchange="handleAsaFile(event)" />
@@ -332,19 +202,52 @@
     </section>
   </main>
 
-  <nav class="bottom-nav">
+  <nav class="bottom-nav hidden" id="bottom-nav">
     <button type="button" data-tab="tafa" class="active">Tafa</button>
     <button type="button" data-tab="journal">Journal</button>
     <button type="button" data-tab="menu">Menio</button>
     <button type="button" data-tab="asa">Asa</button>
   </nav>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+      signInWithEmailAndPassword, signOut, updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+      doc, updateDoc, deleteDoc, getDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Soloy ny config anao raha hampiasa Firebase Cloud (mpikambana rehetra mahita)
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      appId: ""
+    };
+
+    const HAS_FIREBASE = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let authMode = "login";
+    let pendingPostImage = "";
+    let pendingAsaImage = "";
+    let welcomeDone = false;
+    const openComments = new Set();
+
+    let postsCache = [];
+    let asaCache = [];
+    let unsubPosts = null;
+    let unsubAsa = null;
+
     const KEYS = {
-      posts: "hiarak_posts_v5",
-      journal: "hiarak_journal_v5",
-      asa: "hiarak_asa_v5",
-      author: "hiarak_author_v1"
+      localSession: "hiarak_local_user_v1",
+      localPosts: "hiarak_cloud_posts_local_v1",
+      localAsa: "hiarak_cloud_asa_local_v1",
+      journal: "hiarak_journal_v7"
     };
 
     const REACTIONS = [
@@ -362,32 +265,141 @@
       asa: { label: "Asa", cls: "theme-asa" }
     };
 
-    let pendingPostImage = "";
-    let pendingAsaImage = "";
-    let welcomeTimer = null;
-    const openComments = new Set();
+    function emptyReactions() { return { heart: 0, haha: 0, fire: 0, clap: 0 }; }
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
     function enterApp() {
-      if (welcomeTimer) {
-        clearTimeout(welcomeTimer);
-        welcomeTimer = null;
-      }
+      if (welcomeDone) return;
+      welcomeDone = true;
       const el = document.getElementById("welcome-screen");
-      if (!el) return;
-      el.classList.add("fade-out");
-      setTimeout(() => {
-        el.style.display = "none";
-      }, 360);
+      if (el) { el.classList.add("gone"); el.remove(); }
+    }
+    window.enterApp = enterApp;
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("tab-login").className = mode === "login" ? "" : "secondary";
+      document.getElementById("tab-signup").className = mode === "signup" ? "" : "secondary";
+      document.getElementById("auth-name").classList.toggle("hidden", mode !== "signup");
+      document.getElementById("auth-heading").textContent = mode === "login" ? "Miditra (Login)" : "Mamorona kaonty (Sign up)";
+      document.getElementById("auth-submit-btn").textContent = mode === "login" ? "Hiditra" : "Hisoratra anarana";
+      document.getElementById("auth-err").textContent = "";
+    }
+    window.switchAuthMode = switchAuthMode;
+
+    async function submitAuth() {
+      const errEl = document.getElementById("auth-err");
+      errEl.textContent = "";
+      const name = document.getElementById("auth-name").value.trim();
+      const email = document.getElementById("auth-email").value.trim();
+      const pass = document.getElementById("auth-pass").value;
+
+      if (!email || pass.length < 6) {
+        errEl.textContent = "Ampidiro ny email sy tenimiafina (farafahakeliny 6 litera).";
+        return;
+      }
+
+      if (!HAS_FIREBASE) {
+        errEl.textContent = "Tsy mbola feno ny FIREBASE_CONFIG. Ampiasao ny 'Hiditra haingana (Local)' na fenoy Firebase.";
+        return;
+      }
+
+      try {
+        if (authMode === "signup") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          if (name) await updateProfile(cred.user, { displayName: name });
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+      } catch (e) {
+        errEl.textContent = e.message || "Tsy nahomby ny fidirana.";
+      }
+    }
+    window.submitAuth = submitAuth;
+
+    function enterLocalMemberMode() {
+      const name = document.getElementById("auth-name").value.trim() ||
+        (document.getElementById("auth-email").value.trim().split("@")[0]) || "Mpikambana";
+      const session = { uid: "local_" + name.toLowerCase(), name, email: document.getElementById("auth-email").value.trim() || "local" };
+      localStorage.setItem(KEYS.localSession, JSON.stringify(session));
+      onUserReady(session);
+    }
+    window.enterLocalMemberMode = enterLocalMemberMode;
+
+    async function logoutUser() {
+      if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+      if (unsubAsa) { unsubAsa(); unsubAsa = null; }
+      localStorage.removeItem(KEYS.localSession);
+      if (HAS_FIREBASE && auth && auth.currentUser) {
+        await signOut(auth).catch(() => {});
+      }
+      currentUser = null;
+      document.getElementById("app-main").classList.add("hidden");
+      document.getElementById("bottom-nav").classList.add("hidden");
+      document.getElementById("logout-btn").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      document.getElementById("tab-label").textContent = "Login";
+    }
+    window.logoutUser = logoutUser;
+
+    function onUserReady(user) {
+      currentUser = user;
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-main").classList.remove("hidden");
+      document.getElementById("bottom-nav").classList.remove("hidden");
+      document.getElementById("logout-btn").classList.remove("hidden");
+      document.getElementById("member-info").textContent = `Mpikambana: ${user.name} (${HAS_FIREBASE ? "Cloud Iraisana" : "Local"})`;
+      forceTab("tafa");
+      subscribeSharedData();
+      renderJournal();
+    }
+
+    function loadLocalArr(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "[]"); }
+      catch { return []; }
+    }
+    function saveLocalArr(key, data) {
+      try { localStorage.setItem(key, JSON.stringify(data)); }
+      catch { alert("Feno ny fitadidiana ao amin'ny navigateur."); }
+    }
+
+    function subscribeSharedData() {
+      if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+      if (unsubAsa) { unsubAsa(); unsubAsa = null; }
+
+      if (HAS_FIREBASE && db) {
+        const qPosts = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+        unsubPosts = onSnapshot(qPosts, (snap) => {
+          postsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderPosts();
+          renderStats();
+        });
+
+        const qAsa = query(collection(db, "asa"), orderBy("createdAt", "desc"));
+        unsubAsa = onSnapshot(qAsa, (snap) => {
+          asaCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderAsa();
+          renderStats();
+        });
+      } else {
+        postsCache = loadLocalArr(KEYS.localPosts);
+        asaCache = loadLocalArr(KEYS.localAsa);
+        renderPosts();
+        renderAsa();
+        renderStats();
+      }
     }
 
     function forceTab(tab) {
       const key = TAB_IDS.includes(tab) ? tab : "tafa";
       const meta = TAB_THEMES[key];
-
       document.body.className = meta.cls;
-      const labelEl = document.getElementById("tab-label");
-      if (labelEl) labelEl.textContent = meta.label;
-
+      document.getElementById("tab-label").textContent = meta.label;
       TAB_IDS.forEach((id) => {
         const view = document.getElementById("view-" + id);
         if (view) {
@@ -396,53 +408,46 @@
           view.style.display = active ? "block" : "none";
         }
       });
-
-      document.querySelectorAll(".bottom-nav button[data-tab]").forEach((btn) => {
-        const isActive = btn.dataset.tab === key;
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      document.querySelectorAll("#bottom-nav button[data-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === key);
       });
-
       if (key === "menu") renderStats();
     }
-
     window.setTab = forceTab;
 
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".bottom-nav button[data-tab]");
-      if (!btn) return;
-      e.preventDefault();
-      forceTab(btn.dataset.tab);
-    });
-
     function openImageTab(src) {
-      if (!src) return;
-      window.open(src, "_blank", "noopener,noreferrer");
+      if (src) window.open(src, "_blank", "noopener,noreferrer");
     }
+    window.openImageTab = openImageTab;
 
-    function loadArr(key) {
-      try { return JSON.parse(localStorage.getItem(key) || "[]"); }
-      catch { return []; }
-    }
-
-    function saveArr(key, data) {
-      try {
-        localStorage.setItem(key, JSON.stringify(data));
-      } catch {
-        alert("Feno ny fitadidiana sary ao amin'ny navigateur. Mampiasà sary kely kokoa na rohy sary.");
-      }
+    function compressImage(file, maxW, quality, done) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          done(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function handleImageFile(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      compressImage(file, 900, 0.72, (dataUrl) => {
+      compressImage(file, 720, 0.65, (dataUrl) => {
         pendingPostImage = dataUrl;
         const img = document.getElementById("post-preview");
         img.src = dataUrl;
         img.classList.remove("hidden");
       });
     }
+    window.handleImageFile = handleImageFile;
 
     function previewUrl() {
       const url = document.getElementById("post-url").value.trim();
@@ -456,6 +461,3 @@
         img.removeAttribute("src");
         img.classList.add("hidden");
       }
-    }
-
-    function handleAsaFile(
