@@ -1,4 +1,4 @@
-here<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="mg">
 <head>
   <link rel="manifest" href="manifest.json" />
@@ -34,6 +34,14 @@ here<!DOCTYPE html>
       border-bottom: 1px solid #1e293b;
     }
     header h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+    .app-banner {
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid #334155;
+    }
     .container { max-width: 680px; margin: 0 auto; padding: 16px; }
     .card {
       background: var(--card);
@@ -91,6 +99,10 @@ here<!DOCTYPE html>
   </style>
 </head>
 <body>
+  <div class="container" style="padding-bottom: 8px;">
+    <img src="./progress-chart.png" alt="Progress of People and Percentage" class="app-banner" />
+  </div>
+
   <header>
     <h1>Hiarak'tafA</h1>
     <button id="logoutBtn" class="secondary hidden">Hivoaka</button>
