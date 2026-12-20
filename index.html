@@ -175,6 +175,72 @@
     .bottom-nav button[data-tab="menu"].active { background: rgba(251, 146, 60, 0.2); color: #fb923c; border-color: rgba(251, 146, 60, 0.45); }
     .bottom-nav button[data-tab="asa"].active { background: rgba(192, 132, 252, 0.2); color: #c084fc; border-color: rgba(192, 132, 252, 0.45); }
 
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .pdp-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: #020617;
+    }
+    .pdp-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+      flex-shrink: 0;
+      background: #020617;
+    }
+    .pdp-md {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+      flex-shrink: 0;
+      background: #020617;
+    }
+    .id-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-top: 3px;
+    }
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+    }
+    .member-actions {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    .member-actions button {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
     .upload-box {
       margin-top: 10px;
       padding: 10px;
@@ -210,6 +276,12 @@
       padding: 12px;
       margin-top: 10px;
     }
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
     .post-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; color: var(--accent); }
     .post-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .post-actions button { width: auto; padding: 6px 12px; margin-top: 0; font-size: 0.85rem; }
@@ -244,35 +316,66 @@
     </section>
 
     <section id="appSection" class="hidden">
-      <div class="meta" id="userInfo"></div>
-      <div id="memberCount" class="meta">Mpikambana: ...</div>
-      <div id="contactPhone" class="meta">Fifandraisana / Tél: <a href="tel:0333384045" style="color:var(--accent); text-decoration:none;">0333384045</a></div>
-
-      <nav class="menu-grid" aria-label="Menu lehibe">
-        <button id="tabTafa" data-tab="tafa" class="active">Tafa</button>
-        <button id="tabJournal" data-tab="journal">Journal-ko</button>
-        <button id="tabMenu" data-tab="menu">Menio</button>
-        <button id="tabAsa" data-tab="asa">Asa</button>
-      </nav>
-
-      <div class="card">
-        <input id="postTitleInput" type="text" placeholder="Lohateny (safidy)..." />
-        <textarea id="postInput" rows="3" placeholder="Soraty eto ny tafa na publication..."></textarea>
-
-        <div id="imageUploadBox" class="upload-box">
-          <label for="postImageInput" class="upload-label">📷 Asio sary ny Tafa (safidy)</label>
-          <input id="postImageInput" type="file" accept="image/*" />
-          <div id="imagePreviewWrap" class="preview-wrap hidden">
-            <img id="imagePreview" class="preview-img" alt="Sary havoaka" />
-            <button id="clearImageBtn" type="button" class="btn-del" style="margin-top:8px;">❌ Esory ny sary</button>
-          </div>
+      <div class="profile-bar">
+        <img id="myPdpImg" src="./progress-chart.png" alt="PDP" class="pdp-lg" />
+        <div style="flex:1; min-width:0;">
+          <div class="meta" id="userInfo" style="margin-bottom:2px;"></div>
+          <div class="id-line"><strong>ID Membre:</strong> <span id="myUidText">...</span></div>
+          <div class="id-line"><strong>ID Admin:</strong> <span id="adminUidText">...</span></div>
+          <div class="id-line"><strong>Status:</strong> <span id="myStatusText">pending</span></div>
         </div>
-
-        <button id="publishBtn">Alefa / Avoaka</button>
-        <div id="appStatus" class="status"></div>
       </div>
 
-      <div id="feedList"></div>
+      <div class="card">
+        <h3 style="margin-top:0;">Profil &amp; PDP</h3>
+        <input id="displayNameInput" type="text" placeholder="Anarana aseho (safidy)..." />
+        <input id="pdpInput" type="file" accept="image/*" />
+        <button id="saveProfileBtn" type="button">Tehirizo Anarana &amp; PDP</button>
+        <div id="profileStatus" class="status"></div>
+      </div>
+
+      <section id="adminSection" class="card hidden">
+        <h3 style="margin-top:0;">Fitantanana Admin (Mpikambana)</h3>
+        <div id="adminMembersList"></div>
+      </section>
+
+      <section id="pendingGateCard" class="card hidden">
+        <h3 style="margin-top:0;">Miandry alalana</h3>
+        <p style="margin:0; color:var(--muted);">
+          Tsy mbola nekena ny kaontinao. Omeo ny Admin ny <strong>ID Membre</strong>-nao etsy ambony mba hankatoavany.
+        </p>
+      </section>
+
+      <div id="mainContentWrap">
+        <div id="memberCount" class="meta">Mpikambana: ...</div>
+        <div id="contactPhone" class="meta">Fifandraisana / Tél: <a href="tel:0333384045" style="color:var(--accent); text-decoration:none;">0333384045</a></div>
+
+        <nav class="menu-grid" aria-label="Menu lehibe">
+          <button id="tabTafa" data-tab="tafa" class="active">Tafa</button>
+          <button id="tabJournal" data-tab="journal">Journal-ko</button>
+          <button id="tabMenu" data-tab="menu">Menio</button>
+          <button id="tabAsa" data-tab="asa">Asa</button>
+        </nav>
+
+        <div class="card">
+          <input id="postTitleInput" type="text" placeholder="Lohateny (safidy)..." />
+          <textarea id="postInput" rows="3" placeholder="Soraty eto ny tafa na publication..."></textarea>
+
+          <div id="imageUploadBox" class="upload-box">
+            <label for="postImageInput" class="upload-label">📷 Asio sary ny Tafa (safidy)</label>
+            <input id="postImageInput" type="file" accept="image/*" />
+            <div id="imagePreviewWrap" class="preview-wrap hidden">
+              <img id="imagePreview" class="preview-img" alt="Sary havoaka" />
+              <button id="clearImageBtn" type="button" class="btn-del" style="margin-top:8px;">❌ Esory ny sary</button>
+            </div>
+          </div>
+
+          <button id="publishBtn">Alefa / Avoaka</button>
+          <div id="appStatus" class="status"></div>
+        </div>
+
+        <div id="feedList"></div>
+      </div>
     </section>
   </div>
 
@@ -295,6 +398,7 @@
     import {
       getFirestore,
       doc,
+      getDoc,
       setDoc,
       deleteDoc,
       updateDoc,
@@ -307,6 +411,12 @@
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAi5T5bDBa5K3uyZjg6ZY1Q7L6CVf8FNYI",
@@ -319,15 +429,31 @@
     };
 
     const ADMIN_PHONE = "0333384045";
+    const ADMIN_UID = "SOLOINA_AMIN_NY_ADMIN_UID_NAO";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const storage = getStorage(app);
 
     const authSection = document.getElementById("authSection");
     const appSection = document.getElementById("appSection");
     const bottomNav = document.getElementById("bottomNav");
     const userInfo = document.getElementById("userInfo");
+    const myUidText = document.getElementById("myUidText");
+    const adminUidText = document.getElementById("adminUidText");
+    const myStatusText = document.getElementById("myStatusText");
+    const myPdpImg = document.getElementById("myPdpImg");
+    const displayNameInput = document.getElementById("displayNameInput");
+    const pdpInput = document.getElementById("pdpInput");
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
+    const profileStatus = document.getElementById("profileStatus");
+
+    const adminSection = document.getElementById("adminSection");
+    const adminMembersList = document.getElementById("adminMembersList");
+    const pendingGateCard = document.getElementById("pendingGateCard");
+    const mainContentWrap = document.getElementById("mainContentWrap");
+
     const memberCount = document.getElementById("memberCount");
     const contactPhone = document.getElementById("contactPhone");
     const authStatus = document.getElementById("authStatus");
@@ -344,6 +470,8 @@
     const imagePreviewWrap = document.getElementById("imagePreviewWrap");
     const imagePreview = document.getElementById("imagePreview");
     const clearImageBtn = document.getElementById("clearImageBtn");
+
+    adminUidText.textContent = ADMIN_UID;
 
     const topTabs = {
       tafa: document.getElementById("tabTafa"),
@@ -382,343 +510,4 @@
       },
       menu: {
         col: "menu_items",
-        themeClass: "theme-menu",
-        themeColor: "#2a1405",
-        privateByUid: false,
-        allowImage: false,
-        titlePlaceholder: "Anaran'ny menio / tolotra...",
-        bodyPlaceholder: "Fanazavana na vidiny (ohatra: 5 000 Ar)...",
-        btnText: "Ampio ao amin'ny Menio"
-      },
-      asa: {
-        col: "tasks",
-        themeClass: "theme-asa",
-        themeColor: "#10071f",
-        privateByUid: true,
-        allowImage: false,
-        titlePlaceholder: "Anaran'ny asa (task)...",
-        bodyPlaceholder: "Antsipirian'ny asa hatao...",
-        btnText: "Ampio ny Asa"
-      }
-    };
-
-    let currentUser = null;
-    let currentTab = "tafa";
-    let selectedImageBase64 = "";
-    let unsubscribeFeed = null;
-    let unsubscribeMembers = null;
-
-    function clearSelectedImage() {
-      selectedImageBase64 = "";
-      postImageInput.value = "";
-      imagePreview.src = "";
-      imagePreviewWrap.classList.add("hidden");
-    }
-
-    function compressImageToBase64(file, maxWidth = 800, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Tsy voavaky ny sary."));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("Endrika sary tsy ekena."));
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    postImageInput.addEventListener("change", async () => {
-      appStatus.textContent = "";
-      const file = postImageInput.files?.[0];
-      if (!file) {
-        clearSelectedImage();
-        return;
-      }
-      try {
-        const compressed = await compressImageToBase64(file);
-        if (compressed.length > 700000) {
-          appStatus.textContent = "Lehibe loatra ny sary. Safidio sary maivana kokoa.";
-          clearSelectedImage();
-          return;
-        }
-        selectedImageBase64 = compressed;
-        imagePreview.src = compressed;
-        imagePreviewWrap.classList.remove("hidden");
-      } catch (e) {
-        appStatus.textContent = e.message;
-        clearSelectedImage();
-      }
-    });
-
-    clearImageBtn.addEventListener("click", clearSelectedImage);
-
-    function setTab(tab) {
-      currentTab = tab;
-      const cfg = TAB_CONFIG[tab];
-
-      document.body.classList.remove("theme-tafa", "theme-journal", "theme-menu", "theme-asa");
-      document.body.classList.add(cfg.themeClass);
-
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
-      if (themeMeta) themeMeta.setAttribute("content", cfg.themeColor);
-
-      Object.entries(topTabs).forEach(([key, btn]) => btn.classList.toggle("active", key === tab));
-      Object.entries(bottomTabs).forEach(([key, btn]) => btn.classList.toggle("active", key === tab));
-
-      postTitleInput.placeholder = cfg.titlePlaceholder;
-      postInput.placeholder = cfg.bodyPlaceholder;
-      publishBtn.textContent = cfg.btnText;
-
-      imageUploadBox.classList.toggle("hidden", !cfg.allowImage);
-      if (!cfg.allowImage) clearSelectedImage();
-
-      subscribeFeed();
-    }
-
-    Object.entries(topTabs).forEach(([key, btn]) => btn.addEventListener("click", () => setTab(key)));
-    Object.entries(bottomTabs).forEach(([key, btn]) => btn.addEventListener("click", () => setTab(key)));
-
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      authStatus.textContent = "Miandry...";
-      const email = document.getElementById("emailInput").value.trim().toLowerCase();
-      const pass = document.getElementById("passwordInput").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        authStatus.textContent = "";
-      } catch (e) {
-        authStatus.textContent = "Tsy afaka niditra: " + e.message;
-      }
-    });
-
-    document.getElementById("signupBtn").addEventListener("click", async () => {
-      authStatus.textContent = "Mamorona kaonty...";
-      const email = document.getElementById("emailInput").value.trim().toLowerCase();
-      const pass = document.getElementById("passwordInput").value;
-
-      if (!email || !email.includes("@")) {
-        authStatus.textContent = "Tsy naharay email marina. Voaray: [" + email + "]";
-        return;
-      }
-      if (pass.length < 6) {
-        authStatus.textContent = "Ny tenimiafina dia tokony ho farafahakeliny 6 litera na isa.";
-        return;
-      }
-
-      try {
-        await createUserWithEmailAndPassword(auth, email, pass);
-        authStatus.textContent = "";
-      } catch (e) {
-        authStatus.textContent = "Tsy afaka namorona kaonty (" + email + "): " + e.message;
-      }
-    });
-
-    logoutBtn.addEventListener("click", () => signOut(auth));
-
-    publishBtn.addEventListener("click", async () => {
-      appStatus.textContent = "";
-      const title = postTitleInput.value.trim();
-      const text = postInput.value.trim();
-      const cfg = TAB_CONFIG[currentTab];
-      const hasImage = cfg.allowImage && Boolean(selectedImageBase64);
-
-      if ((!title && !text && !hasImage) || !currentUser) return;
-
-      try {
-        const payload = {
-          title,
-          text,
-          imageUrl: hasImage ? selectedImageBase64 : "",
-          uid: currentUser.uid,
-          authorEmail: currentUser.email,
-          contactPhone: ADMIN_PHONE,
-          likes: [],
-          createdAt: serverTimestamp()
-        };
-        if (currentTab === "asa") payload.done = false;
-
-        await addDoc(collection(db, cfg.col), payload);
-        postTitleInput.value = "";
-        postInput.value = "";
-        clearSelectedImage();
-      } catch (e) {
-        appStatus.textContent = "Tsy voatahiry: " + e.message;
-      }
-    });
-
-    function getCreatedAtMillis(data) {
-      const ts = data.createdAt;
-      if (!ts) return Date.now();
-      if (typeof ts.toMillis === "function") return ts.toMillis();
-      if (typeof ts.seconds === "number") return ts.seconds * 1000;
-      return 0;
-    }
-
-    function subscribeMembers() {
-      if (unsubscribeMembers) unsubscribeMembers();
-      if (!currentUser) return;
-
-      unsubscribeMembers = onSnapshot(collection(db, "users"), (snap) => {
-        memberCount.textContent = "Mpikambana: " + snap.size;
-      }, (err) => {
-        memberCount.textContent = "Mpikambana: -";
-        appStatus.textContent = "Olana fanisana mpikambana: " + err.message;
-      });
-    }
-
-    function subscribeFeed() {
-      if (unsubscribeFeed) unsubscribeFeed();
-      feedList.innerHTML = "";
-      appStatus.textContent = "";
-      if (!currentUser) return;
-
-      const cfg = TAB_CONFIG[currentTab];
-      const q = cfg.privateByUid
-        ? query(collection(db, cfg.col), where("uid", "==", currentUser.uid))
-        : query(collection(db, cfg.col));
-
-      unsubscribeFeed = onSnapshot(q, (snap) => {
-        const items = [];
-        snap.forEach((docSnap) => items.push({ id: docSnap.id, ...docSnap.data() }));
-        items.sort((a, b) => getCreatedAtMillis(b) - getCreatedAtMillis(a));
-
-        feedList.innerHTML = "";
-        items.forEach((data) => {
-          const div = document.createElement("div");
-          div.className = "post";
-          const dateStr = data.createdAt?.toDate
-            ? data.createdAt.toDate().toLocaleString()
-            : "Vao haingana";
-          const likes = Array.isArray(data.likes) ? data.likes : [];
-          const hasLiked = likes.includes(currentUser.uid);
-          const isOwner = data.uid === currentUser.uid;
-          const isDone = Boolean(data.done);
-
-          const titleClass = (currentTab === "asa" && isDone) ? "post-title task-done-text" : "post-title";
-          const bodyClass = (currentTab === "asa" && isDone) ? "task-done-text" : "";
-
-          const titleHtml = data.title ? `<div class="${titleClass}">${escapeHtml(data.title)}</div>` : "";
-          const imgHtml = (currentTab === "tafa" && data.imageUrl)
-            ? `<img src="${data.imageUrl}" alt="Sary tafa" class="post-img" />`
-            : "";
-
-          const likeBtnHtml = (currentTab === "tafa" || currentTab === "menu")
-            ? `<button class="btn-like ${hasLiked ? "liked" : ""}" data-id="${data.id}">👍 Tiako (${likes.length})</button>`
-            : "";
-          const doneBtnHtml = (currentTab === "asa" && isOwner)
-            ? `<button class="btn-done" data-id="${data.id}">${isDone ? "↩️ Avereno" : "✅ Vita"}</button>`
-            : "";
-          const delBtnHtml = isOwner
-            ? `<button class="btn-del" data-id="${data.id}">🗑️ Fafao</button>`
-            : "";
-
-          div.innerHTML = `
-            <div class="meta">${escapeHtml(data.authorEmail || "Mpikambana")} • ${dateStr}</div>
-            ${titleHtml}
-            <div class="${bodyClass}" style="white-space:pre-wrap;">${escapeHtml(data.text || "")}</div>
-            ${imgHtml}
-            <div class="post-actions">${likeBtnHtml}${doneBtnHtml}${delBtnHtml}</div>
-          `;
-
-          const likeBtn = div.querySelector(".btn-like");
-          if (likeBtn) {
-            likeBtn.addEventListener("click", async () => {
-              const ref = doc(db, cfg.col, data.id);
-              try {
-                await updateDoc(ref, {
-                  likes: hasLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
-                });
-              } catch (e) {
-                appStatus.textContent = "Tsy afaka nanisy Tiako: " + e.message;
-              }
-            });
-          }
-
-          const doneBtn = div.querySelector(".btn-done");
-          if (doneBtn) {
-            doneBtn.addEventListener("click", async () => {
-              try {
-                await updateDoc(doc(db, cfg.col, data.id), { done: !isDone });
-              } catch (e) {
-                appStatus.textContent = "Tsy afaka nanova ny sata: " + e.message;
-              }
-            });
-          }
-
-          const delBtn = div.querySelector(".btn-del");
-          if (delBtn) {
-            delBtn.addEventListener("click", async () => {
-              if (!confirm("Hofafana tokoa ve ity?")) return;
-              try {
-                await deleteDoc(doc(db, cfg.col, data.id));
-              } catch (e) {
-                appStatus.textContent = "Tsy afaka namafa: " + e.message;
-              }
-            });
-          }
-
-          feedList.appendChild(div);
-        });
-      }, (err) => {
-        appStatus.textContent = "Olana famakiana: " + err.message;
-      });
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (user) {
-        authSection.classList.add("hidden");
-        appSection.classList.remove("hidden");
-        bottomNav.classList.remove("hidden");
-        logoutBtn.classList.remove("hidden");
-        userInfo.textContent = "Tafiditra amin'ny: " + user.email;
-        contactPhone.innerHTML = `Fifandraisana / Tél: <a href="tel:${ADMIN_PHONE}" style="color:var(--accent); text-decoration:none;">${ADMIN_PHONE}</a>`;
-
-        try {
-          await setDoc(doc(db, "users", user.uid), {
-            email: user.email,
-            phone: ADMIN_PHONE,
-            lastSeen: serverTimestamp()
-          }, { merge: true });
-        } catch (e) {
-          appStatus.textContent = "Tsy voarakitra ny kaonty: " + e.message;
-        }
-
-        subscribeMembers();
-        subscribeFeed();
-      } else {
-        authSection.classList.remove("hidden");
-        appSection.classList.add("hidden");
-        bottomNav.classList.add("hidden");
-        logoutBtn.classList.add("hidden");
-        memberCount.textContent = "Mpikambana: ...";
-        if (unsubscribeFeed) unsubscribeFeed();
-        if (unsubscribeMembers) unsubscribeMembers();
-      }
-    });
-  </script>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-  </script>
-</body>
-</html>
+        themeClass: "
