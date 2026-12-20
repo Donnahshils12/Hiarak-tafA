@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+here<!DOCTYPE html>
 <html lang="mg">
 <head>
   <link rel="manifest" href="manifest.json" />
@@ -79,6 +79,12 @@
       padding: 12px;
       margin-top: 10px;
     }
+    .post-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; color: var(--accent); }
+    .post-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .post-actions button { width: auto; padding: 6px 12px; margin-top: 0; font-size: 0.85rem; }
+    .btn-like { background: #334155; color: var(--text); }
+    .btn-like.liked { background: #0284c7; color: #fff; }
+    .btn-del { background: rgba(248, 113, 113, 0.15); color: var(--danger); border: 1px solid var(--danger); }
     .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
     .status { font-size: 0.9rem; color: var(--danger); margin-top: 8px; min-height: 20px; }
     .hidden { display: none; }
@@ -102,6 +108,8 @@
 
     <section id="appSection" class="hidden">
       <div class="meta" id="userInfo"></div>
+      <div id="memberCount" class="meta">Mpikambana: ...</div>
+      <div id="contactPhone" class="meta">Fifandraisana / Tél: <a href="tel:0333384045" style="color:var(--accent); text-decoration:none;">0333384045</a></div>
 
       <div class="tabs">
         <button id="tabForum" class="active">Forum / Tafa</button>
@@ -109,8 +117,9 @@
       </div>
 
       <div class="card">
-        <textarea id="postInput" rows="3" placeholder="Soraty eto ny hafatra na ny diary-nao..."></textarea>
-        <button id="publishBtn">Alefa / Tahirizo</button>
+        <input id="postTitleInput" type="text" placeholder="Lohateny (safidy / tsy voatery)..." />
+        <textarea id="postInput" rows="3" placeholder="Soraty eto ny publication na ny diary-nao..."></textarea>
+        <button id="publishBtn">Alefa / Avoaka</button>
         <div id="appStatus" class="status"></div>
       </div>
 
@@ -129,6 +138,12 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import {
       getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      updateDoc,
+      arrayUnion,
+      arrayRemove,
       collection,
       addDoc,
       query,
@@ -147,6 +162,8 @@
       measurementId: "G-XGJKLXQ9ER"
     };
 
+    const ADMIN_PHONE = "0333384045";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -154,6 +171,8 @@
     const authSection = document.getElementById("authSection");
     const appSection = document.getElementById("appSection");
     const userInfo = document.getElementById("userInfo");
+    const memberCount = document.getElementById("memberCount");
+    const contactPhone = document.getElementById("contactPhone");
     const authStatus = document.getElementById("authStatus");
     const appStatus = document.getElementById("appStatus");
     const feedList = document.getElementById("feedList");
@@ -164,6 +183,7 @@
     let currentUser = null;
     let currentTab = "forum";
     let unsubscribeFeed = null;
+    let unsubscribeMembers = null;
 
     function setTab(tab) {
       currentTab = tab;
@@ -177,7 +197,7 @@
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
       authStatus.textContent = "Miandry...";
-      const email = document.getElementById("emailInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
       const pass = document.getElementById("passwordInput").value;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
@@ -189,13 +209,23 @@
 
     document.getElementById("signupBtn").addEventListener("click", async () => {
       authStatus.textContent = "Mamorona kaonty...";
-      const email = document.getElementById("emailInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
       const pass = document.getElementById("passwordInput").value;
+
+      if (!email || !email.includes("@")) {
+        authStatus.textContent = "Tsy naharay email marina. Voaray: [" + email + "]";
+        return;
+      }
+      if (pass.length < 6) {
+        authStatus.textContent = "Ny tenimiafina dia tokony ho farafahakeliny 6 litera na isa.";
+        return;
+      }
+
       try {
         await createUserWithEmailAndPassword(auth, email, pass);
         authStatus.textContent = "";
       } catch (e) {
-        authStatus.textContent = "Tsy afaka namorona kaonty: " + e.message;
+        authStatus.textContent = "Tsy afaka namorona kaonty (" + email + "): " + e.message;
       }
     });
 
@@ -203,18 +233,24 @@
 
     document.getElementById("publishBtn").addEventListener("click", async () => {
       appStatus.textContent = "";
+      const titleInput = document.getElementById("postTitleInput");
       const input = document.getElementById("postInput");
+      const title = titleInput.value.trim();
       const text = input.value.trim();
       if (!text || !currentUser) return;
 
       try {
         const colName = currentTab === "forum" ? "forum_posts" : "journals";
         await addDoc(collection(db, colName), {
+          title,
           text,
           uid: currentUser.uid,
           authorEmail: currentUser.email,
+          contactPhone: ADMIN_PHONE,
+          likes: [],
           createdAt: serverTimestamp()
         });
+        titleInput.value = "";
         input.value = "";
       } catch (e) {
         appStatus.textContent = "Tsy voatahiry: " + e.message;
@@ -227,6 +263,18 @@
       if (typeof ts.toMillis === "function") return ts.toMillis();
       if (typeof ts.seconds === "number") return ts.seconds * 1000;
       return 0;
+    }
+
+    function subscribeMembers() {
+      if (unsubscribeMembers) unsubscribeMembers();
+      if (!currentUser) return;
+
+      unsubscribeMembers = onSnapshot(collection(db, "users"), (snap) => {
+        memberCount.textContent = "Mpikambana: " + snap.size;
+      }, (err) => {
+        memberCount.textContent = "Mpikambana: -";
+        appStatus.textContent = "Olana fanisana mpikambana: " + err.message;
+      });
     }
 
     function subscribeFeed() {
@@ -255,10 +303,51 @@
           const dateStr = data.createdAt?.toDate
             ? data.createdAt.toDate().toLocaleString()
             : "Vao haingana";
+          const likes = Array.isArray(data.likes) ? data.likes : [];
+          const hasLiked = likes.includes(currentUser.uid);
+          const isOwner = data.uid === currentUser.uid;
+
+          const titleHtml = data.title ? `<div class="post-title">${escapeHtml(data.title)}</div>` : "";
+          const likeBtnHtml = currentTab === "forum"
+            ? `<button class="btn-like ${hasLiked ? "liked" : ""}" data-id="${data.id}" data-liked="${hasLiked}">👍 Tiako (${likes.length})</button>`
+            : "";
+          const delBtnHtml = isOwner
+            ? `<button class="btn-del" data-id="${data.id}">🗑️ Fafao</button>`
+            : "";
+
           div.innerHTML = `
-            <div class="meta">${data.authorEmail || "Mpikambana"} • ${dateStr}</div>
-            <div>${escapeHtml(data.text || "")}</div>
+            <div class="meta">${escapeHtml(data.authorEmail || "Mpikambana")} • ${dateStr}</div>
+            ${titleHtml}
+            <div style="white-space:pre-wrap;">${escapeHtml(data.text || "")}</div>
+            <div class="post-actions">${likeBtnHtml}${delBtnHtml}</div>
           `;
+
+          const likeBtn = div.querySelector(".btn-like");
+          if (likeBtn) {
+            likeBtn.addEventListener("click", async () => {
+              const ref = doc(db, colName, data.id);
+              try {
+                await updateDoc(ref, {
+                  likes: hasLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
+                });
+              } catch (e) {
+                appStatus.textContent = "Tsy afaka nanisy Tiako: " + e.message;
+              }
+            });
+          }
+
+          const delBtn = div.querySelector(".btn-del");
+          if (delBtn) {
+            delBtn.addEventListener("click", async () => {
+              if (!confirm("Hofafana tokoa ve ity publication ity?")) return;
+              try {
+                await deleteDoc(doc(db, colName, data.id));
+              } catch (e) {
+                appStatus.textContent = "Tsy afaka namafa: " + e.message;
+              }
+            });
+          }
+
           feedList.appendChild(div);
         });
       }, (err) => {
@@ -272,19 +361,34 @@
       }[m]));
     }
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
         authSection.classList.add("hidden");
         appSection.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
         userInfo.textContent = "Tafiditra amin'ny: " + user.email;
+        contactPhone.innerHTML = `Fifandraisana / Tél: <a href="tel:${ADMIN_PHONE}" style="color:var(--accent); text-decoration:none;">${ADMIN_PHONE}</a>`;
+
+        try {
+          await setDoc(doc(db, "users", user.uid), {
+            email: user.email,
+            phone: ADMIN_PHONE,
+            lastSeen: serverTimestamp()
+          }, { merge: true });
+        } catch (e) {
+          appStatus.textContent = "Tsy voarakitra ny kaonty: " + e.message;
+        }
+
+        subscribeMembers();
         subscribeFeed();
       } else {
         authSection.classList.remove("hidden");
         appSection.classList.add("hidden");
         logoutBtn.classList.add("hidden");
+        memberCount.textContent = "Mpikambana: ...";
         if (unsubscribeFeed) unsubscribeFeed();
+        if (unsubscribeMembers) unsubscribeMembers();
       }
     });
   </script>
