@@ -105,6 +105,18 @@
       width: 100%; max-height: 200px; object-fit: cover;
       border-radius: 8px; margin-top: 8px; border: 1px solid var(--border);
     }
+    .reactions-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .reaction-btn {
+      width: auto; margin-top: 0; padding: 5px 10px; font-size: 0.84rem;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.08);
+      color: var(--text); border: 1px solid var(--border); font-weight: 600;
+    }
+    .reaction-btn.active {
+      background: rgba(56, 189, 248, 0.24); color: var(--accent);
+      border-color: var(--accent);
+    }
     .post-actions { display: flex; gap: 8px; margin-top: 10px; }
     .post-actions button {
       margin-top: 0; padding: 8px 10px; font-size: 0.88rem; width: auto; flex: 1;
@@ -114,9 +126,40 @@
       border: 1px solid rgba(251, 113, 133, 0.45);
     }
     .like-btn.liked { background: var(--like); color: #020617; border-color: var(--like); }
+    .comment-toggle-btn {
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
     .del-btn {
       background: rgba(248, 113, 113, 0.16); color: var(--danger);
       border: 1px solid rgba(248, 113, 113, 0.45); flex: 0 0 auto !important;
+    }
+    .comments-box {
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .comment-form {
+      display: flex; gap: 6px; align-items: center; margin-top: 6px;
+    }
+    .comment-form input {
+      margin-top: 0; padding: 8px 10px; font-size: 0.9rem; flex: 1;
+    }
+    .comment-form button {
+      margin-top: 0; padding: 8px 12px; font-size: 0.85rem; width: auto;
+    }
+    .comment-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.88rem;
+    }
+    .comment-meta {
+      color: var(--muted); font-size: 0.74rem; margin-top: 2px;
+    }
+    .comment-del {
+      width: auto; margin-top: 0; padding: 4px 8px; font-size: 0.75rem;
+      background: rgba(248, 113, 113, 0.16); color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.4);
     }
     .done-btn {
       background: rgba(34, 197, 94, 0.18); color: var(--ok);
@@ -298,11 +341,18 @@
 
   <script>
     const KEYS = {
-      posts: "hiarak_posts_v3",
-      journal: "hiarak_journal_v3",
-      asa: "hiarak_asa_v3",
+      posts: "hiarak_posts_v5",
+      journal: "hiarak_journal_v5",
+      asa: "hiarak_asa_v5",
       author: "hiarak_author_v1"
     };
+
+    const REACTIONS = [
+      { key: "heart", emoji: "❤️" },
+      { key: "haha", emoji: "😂" },
+      { key: "fire", emoji: "🔥" },
+      { key: "clap", emoji: "👏" }
+    ];
 
     const TAB_IDS = ["tafa", "journal", "menu", "asa"];
     const TAB_THEMES = {
@@ -315,6 +365,7 @@
     let pendingPostImage = "";
     let pendingAsaImage = "";
     let welcomeTimer = null;
+    const openComments = new Set();
 
     function enterApp() {
       if (welcomeTimer) {
@@ -407,261 +458,4 @@
       }
     }
 
-    function handleAsaFile(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      compressImage(file, 900, 0.72, (dataUrl) => {
-        pendingAsaImage = dataUrl;
-      });
-    }
-
-    function compressImage(file, maxW, quality, done) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxW / img.width);
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          done(canvas.toDataURL("image/jpeg", quality));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function addPost() {
-      const author = (document.getElementById("post-author").value || "Mpampiasa").trim();
-      const type = document.getElementById("post-type").value;
-      const text = (document.getElementById("post-text").value || "").trim();
-      const url = (document.getElementById("post-url").value || "").trim();
-      const image = pendingPostImage || url;
-
-      if (!text && !image) {
-        alert("Soraty aloha ny post na asio sary.");
-        return;
-      }
-
-      localStorage.setItem(KEYS.author, author);
-      const posts = loadArr(KEYS.posts);
-      posts.unshift({
-        id: Date.now(),
-        author,
-        type,
-        text,
-        image,
-        likes: 0,
-        liked: false,
-        date: new Date().toLocaleString("mg-MG")
-      });
-      saveArr(KEYS.posts, posts);
-
-      document.getElementById("post-text").value = "";
-      document.getElementById("post-url").value = "";
-      document.getElementById("post-file").value = "";
-      pendingPostImage = "";
-      const preview = document.getElementById("post-preview");
-      preview.removeAttribute("src");
-      preview.classList.add("hidden");
-      renderPosts();
-    }
-
-    function toggleLike(id) {
-      const posts = loadArr(KEYS.posts).map((p) => {
-        if (p.id !== id) return p;
-        const liked = !p.liked;
-        const likes = Math.max(0, (p.likes || 0) + (liked ? 1 : -1));
-        return { ...p, liked, likes };
-      });
-      saveArr(KEYS.posts, posts);
-      renderPosts();
-    }
-
-    function deletePost(id) {
-      saveArr(KEYS.posts, loadArr(KEYS.posts).filter((p) => p.id !== id));
-      renderPosts();
-    }
-
-    function renderPosts() {
-      const box = document.getElementById("list-posts");
-      const posts = loadArr(KEYS.posts);
-      if (!posts.length) {
-        box.innerHTML = '<div class="card"><p class="muted">Tsy mbola misy post na pub.</p></div>';
-        return;
-      }
-      box.innerHTML = posts.map((p) => `
-        <article class="post-card">
-          <div class="post-head">
-            <div>
-              <strong>${esc(p.author)}</strong>
-              <span class="badge ${p.type === "pub" ? "pub" : ""}">${p.type === "pub" ? "PUB" : "POST"}</span>
-            </div>
-            <span class="muted" style="font-size:0.78rem;">${esc(p.date || "")}</span>
-          </div>
-          ${p.text ? `<p style="margin:0;white-space:pre-wrap;">${esc(p.text)}</p>` : ""}
-          ${p.image ? `<img class="post-img" src="${esc(p.image)}" alt="Sary post" onclick="openImageTab(this.src)" />` : ""}
-          <div class="post-actions">
-            <button type="button" class="like-btn ${p.liked ? "liked" : ""}" onclick="toggleLike(${p.id})">
-              ♥ J'aime (${p.likes || 0})
-            </button>
-            <button type="button" class="del-btn" onclick="deletePost(${p.id})">Fafao</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function addJournal() {
-      const title = (document.getElementById("journal-title").value || "Fanamarihana").trim();
-      const text = (document.getElementById("journal-text").value || "").trim();
-      if (!text) return;
-      const items = loadArr(KEYS.journal);
-      items.unshift({ id: Date.now(), title, text, date: new Date().toLocaleString("mg-MG") });
-      saveArr(KEYS.journal, items);
-      document.getElementById("journal-title").value = "";
-      document.getElementById("journal-text").value = "";
-      renderJournal();
-    }
-
-    function deleteJournal(id) {
-      saveArr(KEYS.journal, loadArr(KEYS.journal).filter((x) => x.id !== id));
-      renderJournal();
-    }
-
-    function renderJournal() {
-      const box = document.getElementById("list-journal");
-      const items = loadArr(KEYS.journal);
-      if (!items.length) {
-        box.innerHTML = '<div class="card"><p class="muted">Tsy mbola misy journal.</p></div>';
-        return;
-      }
-      box.innerHTML = items.map((x) => `
-        <article class="post-card">
-          <div class="post-head">
-            <strong>${esc(x.title)}</strong>
-            <span class="muted" style="font-size:0.78rem;">${esc(x.date || "")}</span>
-          </div>
-          <p style="margin:0;white-space:pre-wrap;">${esc(x.text)}</p>
-          <div class="post-actions">
-            <button type="button" class="del-btn" onclick="deleteJournal(${x.id})">Fafao</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function addAsa() {
-      const title = (document.getElementById("asa-title").value || "").trim();
-      const desc = (document.getElementById("asa-desc").value || "").trim();
-      if (!title && !desc) return;
-      const items = loadArr(KEYS.asa);
-      items.unshift({
-        id: Date.now(),
-        title: title || "Asa",
-        desc,
-        image: pendingAsaImage,
-        done: false,
-        date: new Date().toLocaleString("mg-MG")
-      });
-      saveArr(KEYS.asa, items);
-      document.getElementById("asa-title").value = "";
-      document.getElementById("asa-desc").value = "";
-      document.getElementById("asa-file").value = "";
-      pendingAsaImage = "";
-      renderAsa();
-    }
-
-    function toggleAsaDone(id) {
-      const items = loadArr(KEYS.asa).map((x) => x.id === id ? { ...x, done: !x.done } : x);
-      saveArr(KEYS.asa, items);
-      renderAsa();
-    }
-
-    function deleteAsa(id) {
-      saveArr(KEYS.asa, loadArr(KEYS.asa).filter((x) => x.id !== id));
-      renderAsa();
-    }
-
-    function renderAsa() {
-      const box = document.getElementById("list-asa");
-      const items = loadArr(KEYS.asa);
-      if (!items.length) {
-        box.innerHTML = '<div class="card"><p class="muted">Tsy mbola misy asa.</p></div>';
-        return;
-      }
-      box.innerHTML = items.map((x) => `
-        <article class="post-card">
-          <div class="post-head">
-            <strong class="${x.done ? "done-text" : ""}">${esc(x.title)}</strong>
-            <span class="badge">${x.done ? "Vita" : "EO AM-PANAOVANA"}</span>
-          </div>
-          ${x.desc ? `<p class="${x.done ? "done-text" : ""}" style="margin:0;white-space:pre-wrap;">${esc(x.desc)}</p>` : ""}
-          ${x.image ? `<img class="post-img" src="${esc(x.image)}" alt="Sary asa" onclick="openImageTab(this.src)" />` : ""}
-          <div class="post-actions">
-            <button type="button" class="done-btn" onclick="toggleAsaDone(${x.id})">${x.done ? "Avereno" : "Vita"}</button>
-            <button type="button" class="del-btn" onclick="deleteAsa(${x.id})">Fafao</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function renderStats() {
-      const posts = loadArr(KEYS.posts);
-      const journal = loadArr(KEYS.journal);
-      const asa = loadArr(KEYS.asa);
-      const totalLikes = posts.reduce((s, p) => s + (p.likes || 0), 0);
-      document.getElementById("stats-box").innerHTML = `
-        <div class="stat-box"><div class="stat-num">${posts.length}</div><div class="muted">Posts / Pubs</div></div>
-        <div class="stat-box"><div class="stat-num">${totalLikes}</div><div class="muted">J'aime</div></div>
-        <div class="stat-box"><div class="stat-num">${journal.length}</div><div class="muted">Journal</div></div>
-        <div class="stat-box"><div class="stat-num">${asa.length}</div><div class="muted">Asa</div></div>
-      `;
-    }
-
-    function exportBackup() {
-      const data = {
-        posts: loadArr(KEYS.posts),
-        journal: loadArr(KEYS.journal),
-        asa: loadArr(KEYS.asa)
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "hiarak-tafa-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function clearAllData() {
-      if (!confirm("Hofafana ve ny post, pub, journal, ary asa rehetra?")) return;
-      Object.values(KEYS).forEach((k) => localStorage.removeItem(k));
-      renderAll();
-      renderStats();
-    }
-
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function renderAll() {
-      const savedAuthor = localStorage.getItem(KEYS.author);
-      if (savedAuthor) document.getElementById("post-author").value = savedAuthor;
-      renderPosts();
-      renderJournal();
-      renderAsa();
-    }
-
-    renderAll();
-    forceTab("tafa");
-    welcomeTimer = setTimeout(enterApp, 1400);
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-  </script>
-</body>
-</html>
+    function handleAsaFile(
