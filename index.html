@@ -15,162 +15,65 @@
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --danger: #f87171;
-      --ok: #22c55e;
     }
-
-    body.theme-tafa {
-      --bg: #0b192c;
-      --card: #13294b;
-      --accent: #38bdf8;
-      --bar-bg: #061224;
-      --border: #1d4ed8;
-      --text: #f0f9ff;
-      --muted: #93c5fd;
-    }
-
-    body.theme-journal {
-      --bg: #091d14;
-      --card: #113224;
-      --accent: #22c55e;
-      --bar-bg: #05140d;
-      --border: #15803d;
-      --text: #f0fdf4;
-      --muted: #86efac;
-    }
-
-    body.theme-menu {
-      --bg: #1c1208;
-      --card: #2d1b0c;
-      --accent: #fb923c;
-      --bar-bg: #2a1405;
-      --border: #9a3412;
-      --text: #fff7ed;
-      --muted: #fdba74;
-    }
-
-    body.theme-asa {
-      --bg: #160c26;
-      --card: #261442;
-      --accent: #c084fc;
-      --bar-bg: #10071f;
-      --border: #7e22ce;
-      --text: #faf5ff;
-      --muted: #d8b4fe;
-    }
+    body.theme-tafa { --bg: #0b192c; --card: #13294b; --accent: #38bdf8; --bar-bg: #061224; --border: #1d4ed8; --text: #f0f9ff; --muted: #93c5fd; }
+    body.theme-journal { --bg: #091d14; --card: #113224; --accent: #22c55e; --bar-bg: #05140d; --border: #15803d; --text: #f0fdf4; --muted: #86efac; }
+    body.theme-menu { --bg: #1c1208; --card: #2d1b0c; --accent: #fb923c; --bar-bg: #2a1405; --border: #9a3412; --text: #fff7ed; --muted: #fdba74; }
+    body.theme-asa { --bg: #160c26; --card: #261442; --accent: #c084fc; --bar-bg: #10071f; --border: #7e22ce; --text: #faf5ff; --muted: #d8b4fe; }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 88px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    header {
-      background: var(--bar-bg);
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid var(--border);
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
+    header { background: var(--bar-bg); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; border-bottom: 1px solid var(--border); }
     header h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
-    .app-banner {
-      width: 100%;
-      max-height: 190px;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      border: 1px solid var(--border);
-    }
     .container { max-width: 680px; margin: 0 auto; padding: 16px; }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-    input, textarea, button {
-      width: 100%;
-      padding: 11px 12px;
-      margin-top: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 1rem;
-    }
-    input, textarea {
-      background: rgba(2, 6, 23, 0.55);
-      color: var(--text);
-      resize: vertical;
-    }
-    button {
-      background: var(--accent);
-      color: #020617;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      width: auto;
-      padding: 7px 12px;
-      margin-top: 0;
-      font-size: 0.85rem;
-    }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .menu-grid button {
-      margin-top: 0;
-      padding: 10px 6px;
-      font-size: 0.85rem;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .menu-grid button[data-tab="tafa"].active { background: #38bdf8; color: #020617; border-color: #38bdf8; }
-    .menu-grid button[data-tab="journal"].active { background: #22c55e; color: #020617; border-color: #22c55e; }
-    .menu-grid button[data-tab="menu"].active { background: #fb923c; color: #020617; border-color: #fb923c; }
-    .menu-grid button[data-tab="asa"].active { background: #c084fc; color: #020617; border-color: #c084fc; }
-
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--bar-bg);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      z-index: 30;
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: var(--bar-bg); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px;
     }
     .bottom-nav button {
-      margin-top: 0;
-      padding: 8px 4px;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      border: 1px solid transparent;
+      padding: 8px 4px; border-radius: 8px; background: transparent;
+      color: var(--muted); font-size: 0.8rem; font-weight: 600; border: 1px solid transparent; cursor: pointer;
     }
-    .bottom-nav button[data-tab="tafa"].active { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); }
-    .bottom-nav button[data-tab="journal"].active { background: rgba(34, 197, 94, 0.2); color: #22c55e; border-color: rgba(34, 197, 94, 0.45); }
-    .bottom-nav button[data-tab="menu"].active { background: rgba(251, 146, 60, 0.2); color: #fb923c; border-color: rgba(251, 146, 60, 0.45); }
-    .bottom-nav button[data-tab
+    .bottom-nav button[data-tab="tafa"].active { background: rgba(56,189,248,0.2); color: #38bdf8; border-color: rgba(56,189,248,0.45); }
+    .bottom-nav button[data-tab="journal"].active { background: rgba(34,197,94,0.2); color: #22c55e; border-color: rgba(34,197,94,0.45); }
+    .bottom-nav button[data-tab="menu"].active { background: rgba(251,146,60,0.2); color: #fb923c; border-color: rgba(251,146,60,0.45); }
+    .bottom-nav button[data-tab="asa"].active { background: rgba(192,132,252,0.2); color: #c084fc; border-color: rgba(192,132,252,0.45); }
+  </style>
+</head>
+<body class="theme-tafa">
+  <header>
+    <h1>Hiarak'tafA</h1>
+    <span id="tab-label">Tafa</span>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2 id="view-title">Tafa</h2>
+      <p id="view-desc">Efa mandeha tsara ny pejy fototra. Ampidiro eto ny fizarana Firebase/UI anao.</p>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-tab="tafa" class="active" onclick="setTab('tafa', 'Tafa', 'theme-tafa')">Tafa</button>
+    <button data-tab="journal" onclick="setTab('journal', 'Journal-ko', 'theme-journal')">Journal</button>
+    <button data-tab="menu" onclick="setTab('menu', 'Menio', 'theme-menu')">Menio</button>
+    <button data-tab="asa" onclick="setTab('asa', 'Asa', 'theme-asa')">Asa</button>
+  </nav>
+
+  <script>
+    function setTab(tab, label, themeClass) {
+      document.body.className = themeClass;
+      document.getElementById("tab-label").textContent = label;
+      document.getElementById("view-title").textContent = label;
+      document.querySelectorAll(".bottom-nav button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+    }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
